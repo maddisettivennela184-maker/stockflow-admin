@@ -1,0 +1,141 @@
+<div class="max-w-5xl mx-auto">
+
+    <!-- Header -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+
+        <!-- Header Top -->
+        <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+
+            <div>
+
+                <h2 class="text-2xl font-bold text-slate-800">
+                    Settings
+                </h2>
+
+                <p class="text-sm text-slate-500 mt-1">
+                    Manage organization settings
+                </p>
+
+            </div>
+
+            <!-- Edit Button -->
+            <button *ngIf="!showForm" (click)="showEditForm()"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl transition">
+
+                Edit Settings
+
+            </button>
+
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="isLoading" class="p-10 text-center text-slate-500">
+
+            Loading settings...
+
+        </div>
+
+        <!-- Settings Table -->
+        <div *ngIf="!isLoading && !showForm" class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <thead class="bg-slate-50">
+
+                    <tr>
+
+                        <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+
+                            Default Low Stock Threshold
+
+                        </th>
+
+                        <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+
+                            Created Date
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr class="border-t border-slate-100">
+
+                        <td class="px-6 py-4 text-slate-700">
+
+                            {{
+                            settingsForm.value.defaultLowStockThreshold
+                            }}
+
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-700">
+
+                            {{
+                            createdAt | date:'medium'
+                            }}
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Edit Form -->
+        <div *ngIf="showForm" class="p-6 border-t border-slate-200">
+
+            <form [formGroup]="settingsForm" (ngSubmit)="updateSettings()">
+
+                <!-- Input -->
+                <div class="max-w-md">
+
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+
+                        Default Low Stock Threshold
+
+                    </label>
+
+                    <input type="number" formControlName="defaultLowStockThreshold" placeholder="Enter threshold"
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-500">
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="mt-8 flex items-center gap-4">
+
+                    <!-- Update -->
+                    <button type="submit" [disabled]="isLoading"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl transition">
+
+                        {{
+                        isLoading
+                        ? 'Updating...'
+                        : 'Update Settings'
+                        }}
+
+                    </button>
+
+                    <!-- Cancel -->
+                    <button type="button" (click)="cancelEdit()"
+                        class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-3 rounded-xl transition">
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

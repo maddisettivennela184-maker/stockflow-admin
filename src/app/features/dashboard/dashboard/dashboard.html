@@ -1,0 +1,179 @@
+<!-- Loading -->
+<div *ngIf="isLoading" class="bg-white rounded-2xl p-10 text-center text-slate-500 border border-slate-200">
+
+    Loading dashboard...
+
+</div>
+
+<!-- Dashboard -->
+<div *ngIf="!isLoading">
+
+    <!-- Top Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-6">
+
+        <!-- Total Products -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+
+            <p class="text-slate-500 text-sm">
+                Total Products
+            </p>
+
+            <h3 class="text-3xl font-bold text-slate-800 mt-2">
+
+                {{
+                dashboardData.totalProducts
+                }}
+
+            </h3>
+
+        </div>
+
+        <!-- Total Quantity -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+
+            <p class="text-slate-500 text-sm">
+                Total Quantity
+            </p>
+
+            <h3 class="text-3xl font-bold text-slate-800 mt-2">
+
+                {{
+                dashboardData.totalQuantity
+                }}
+
+            </h3>
+
+        </div>
+
+        <!-- Low Stock -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+
+            <p class="text-slate-500 text-sm">
+                Low Stock Items
+            </p>
+
+            <h3 class="text-3xl font-bold text-red-500 mt-2">
+
+                {{
+                dashboardData.lowStockItems.length
+                }}
+
+            </h3>
+
+        </div>
+
+    </div>
+
+    <!-- Low Stock Table -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+
+        <!-- Header -->
+        <div class="p-6 border-b border-slate-200">
+
+            <h3 class="text-xl font-bold text-slate-800">
+                Low Stock Products
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Products that need restocking
+            </p>
+
+        </div>
+
+        <!-- Empty -->
+        <div *ngIf="dashboardData.lowStockItems.length === 0" class="p-10 text-center text-slate-500">
+
+            No low stock items found
+
+        </div>
+
+        <!-- Table -->
+        <div *ngIf="dashboardData.lowStockItems.length > 0" class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <thead class="bg-slate-50">
+
+                    <tr>
+
+                        <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                            Name
+                        </th>
+
+                        <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                            SKU
+                        </th>
+
+                        <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                            Quantity
+                        </th>
+
+                        <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                            Threshold
+                        </th>
+
+                        <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="
+                            let item of
+                            dashboardData.lowStockItems
+                        " class="border-t border-slate-100 hover:bg-slate-50">
+
+                        <!-- Name -->
+                        <td class="px-6 py-4 font-medium text-slate-800">
+
+                            {{ item.name }}
+
+                        </td>
+
+                        <!-- SKU -->
+                        <td class="px-6 py-4 text-slate-600">
+
+                            {{ item.sku }}
+
+                        </td>
+
+                        <!-- Quantity -->
+                        <td class="px-6 py-4 text-red-500 font-semibold">
+
+                            {{ item.quantityOnHand }}
+
+                        </td>
+
+                        <!-- Threshold -->
+                        <td class="px-6 py-4 text-slate-600">
+
+                            {{ item.lowStockThreshold }}
+
+                        </td>
+
+                        <!-- Status -->
+                        <td class="px-6 py-4">
+
+                            <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-semibold">
+
+                                Low Stock
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

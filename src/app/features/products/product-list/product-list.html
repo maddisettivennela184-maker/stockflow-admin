@@ -1,0 +1,132 @@
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+
+    <!-- Header -->
+    <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+
+        <div>
+
+            <h2 class="text-2xl font-bold text-slate-800">
+                Products
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Manage your inventory products
+            </p>
+
+        </div>
+
+        <!-- Add -->
+        <button type="button" routerLink="/products/create"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl transition">
+            + Add Product
+        </button>
+
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="p-10 text-center text-slate-500">
+
+        Loading products...
+
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="!isLoading && products.length === 0" class="p-10 text-center">
+
+        <h3 class="text-xl font-semibold text-slate-700">
+            No Products Found
+        </h3>
+
+        <p class="text-slate-500 mt-2">
+            Start by creating your first product.
+        </p>
+
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="products.length > 0" class="overflow-x-auto">
+
+        <table class="w-full">
+
+            <thead class="bg-slate-50">
+
+                <tr>
+
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                        Name
+                    </th>
+
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                        SKU
+                    </th>
+
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                        Quantity
+                    </th>
+
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                        Selling Price
+                    </th>
+
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                        Actions
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of products" class="border-t border-slate-100 hover:bg-slate-50">
+
+                    <!-- Name -->
+                    <td class="px-6 py-4 font-medium text-slate-800">
+                        {{ item.name }}
+                    </td>
+
+                    <!-- SKU -->
+                    <td class="px-6 py-4 text-slate-600">
+                        {{ item.sku }}
+                    </td>
+
+                    <!-- Quantity -->
+                    <td class="px-6 py-4 text-slate-600">
+                        {{ item.quantityOnHand }}
+                    </td>
+
+                    <!-- Price -->
+                    <td class="px-6 py-4 text-slate-600">
+                        ₹ {{ item.sellingPrice }}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="px-6 py-4">
+
+                        <div class="flex items-center gap-3">
+
+                            <!-- Edit -->
+                            <button [routerLink]="['/products/edit', item._id]"
+                                class="bg-blue-100 text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-200 transition">
+                                Edit
+                            </button>
+
+                            <!-- Delete -->
+                            <button (click)="deleteProduct(item._id)"
+                                class="bg-red-100 text-red-600 px-4 py-2 rounded-lg hover:bg-red-200 transition">
+                                Delete
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
